@@ -34,7 +34,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  min-height: 100vh;
   color: var(--gray950);
 }
 
@@ -45,7 +45,7 @@ body {
   gap: 2rem;
 }
 
-main {
+.card {
   background-color: var(--white);
   width: min(90vw, 384px);
   height: auto;
@@ -56,17 +56,27 @@ main {
   display: flex;
   flex-direction: column;
   gap: 24px;
+  transition: box-shadow 0.3s;
 }
 
-main > img {
+.card > img {
   max-width: 100%;
   border-radius: 0.625rem;
+}
+
+.card:hover,
+.card:has(.article-link:focus) {
+  box-shadow: 16px 16px var(--gray950);
+}
+
+.card:hover .article-link {
+  color: var(--yellow);
 }
 
 .content {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 }
 
 .category,
@@ -83,9 +93,20 @@ figcaption {
   border-radius: 4px;
 }
 
-h1 {
+.article-link:any-link {
+  text-decoration: none;
+  color: var(--gray950);
   font-size: 24px;
   font-weight: 800;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.article-link:focus {
+  color: var(--yellow);
+  outline: 2px solid var(--gray500);
+  outline-offset: 5px;
+  border-radius: 2px;
 }
 
 .description {
