@@ -25,6 +25,7 @@
   --white: hsl(0, 0%, 100%);
   --gray500: hsl(0, 0%, 42%);
   --gray950: hsl(0, 0%, 7%);
+  --attribution-color: hsl(228, 45%, 44%);
   --font-figtree: "Figtree", sans-serif;
 }
 
@@ -47,9 +48,9 @@ body {
 
 .card {
   background-color: var(--white);
-  width: min(90vw, 384px);
+  width: clamp(280px, 90vw, 384px);
   height: auto;
-  padding: 24px;
+  padding: clamp(1.2rem, 6vw, 1.5rem);
   border-radius: 1.25rem;
   border: 1px solid var(--gray950);
   box-shadow: 8px 8px var(--gray950);
@@ -82,7 +83,7 @@ body {
 .category,
 .date,
 figcaption {
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .category {
@@ -93,10 +94,10 @@ figcaption {
   border-radius: 4px;
 }
 
-.article-link:any-link {
+.article-link {
   text-decoration: none;
   color: var(--gray950);
-  font-size: 24px;
+  font-size: clamp(1.2rem, 6vw, 1.5rem);
   font-weight: 800;
   cursor: pointer;
   transition: color 0.3s;
@@ -110,7 +111,7 @@ figcaption {
 }
 
 .description {
-  font-size: 16px;
+  font-size: clamp(0.7rem, 3.5vw, 1rem);
   color: var(--gray500);
   line-height: 1.5;
 }
@@ -136,5 +137,15 @@ figcaption {
 }
 
 .attribution a {
-  color: hsl(228, 45%, 44%);
+  color: var(--attribution-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    box-shadow: 8px 8px var(--gray950);
+  }
 }
